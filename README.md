@@ -1,12 +1,12 @@
 # Aman Kumar Matta — Portfolio
 
-A static, content-first systems engineering portfolio built with Astro.
+A personal Unity game development and AR/VR portfolio built with Astro, featuring TOMORO, technical background, and contact links.
 
 ## Stack
 
 - Astro 7 with strict TypeScript
 - Tailwind CSS 4 through the official Vite integration
-- CSS-generated project artwork and motion
+- Responsive CSS layout and system fonts; no client-side JavaScript
 - Static output suitable for Cloudflare Pages, Vercel, or any static host
 
 ## Commands
