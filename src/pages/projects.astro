@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { portfolioMetadata, projects } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`Projects | ${portfolioMetadata.title}`}
+  description="Game projects by Aman Kumar Matta, with screenshots and source code."
+  projectsPage
+>
+  <section class="projects" aria-labelledby="projects-heading">
+    <h1 id="projects-heading" class="visually-hidden">Game projects</h1>
+    <ul class="projects-grid" role="list">
+      {projects.map(({ name, repository, preview }) => (
+        <li>
+          <article class="card project-card">
+            <Image
+              class="project-preview"
+              src={preview}
+              alt=""
+              width={768}
+              widths={[256, 400, 768]}
+              sizes="(max-width: 56rem) 44vw, 24rem"
+              format="webp"
+            />
+            <div class="project-details">
+              <h2>{name}</h2>
+              <a class="action-button project-source" href={repository} aria-label={`Source code for ${name}`}>Source</a>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .projects {
+    width: min(100%, 50rem, max(32rem, 90svh));
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .project-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .project-details {
+    display: grid;
+    flex: 1;
+    grid-template-rows: 1fr auto;
+    justify-items: start;
+    gap: 0.5rem 0.75rem;
+    padding: 0.625rem clamp(0.625rem, 2vw, 1rem);
+  }
+
+  .project-details h2 {
+    margin: 0;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(0.9375rem, 1.6vw, 1.125rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .project-source {
+    min-width: min(100%, 6rem);
+  }
+
+  @media (min-width: 42rem) {
+    .project-details {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto;
+      align-items: center;
+    }
+  }
+</style>

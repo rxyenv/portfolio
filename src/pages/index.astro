@@ -1,86 +1,55 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profile, skills } from '../data/portfolio';
-
-const title = 'Aman Kumar Matta — Unity Game Developer';
-const description = 'Aman Kumar Matta. Unity game developer with experience in AR/VR, C++, and real-time systems.';
+import { profile, tomoro } from '../data/portfolio';
 ---
 
-<BaseLayout {title} {description}>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
-    <header>
-      <a class="home-link" href="#home">aman matta<span aria-hidden="true">.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main id="main">
-      <section class="intro" id="home" aria-labelledby="name">
-        <div>
-          <p class="role">Unity game developer / AR & VR</p>
-          <h1 id="name">Aman Kumar Matta</h1>
-          <p class="intro-text">I write code for games and interactive experiences.</p>
-          <p class="intro-detail">My work spans Unity, AR/VR, and the systems underneath. Currently working on TOMORO, a platform that uses motion-controlled games for rehabilitation.</p>
-          <div class="profile-links">
-            <a href={profile.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <img class="portrait" src="/pfp.JPEG" alt="Aman Kumar Matta" width="800" height="800" decoding="async" />
-      </section>
-
-      <section class="section-row" id="work" aria-labelledby="work-title">
-        <h2 id="work-title">Current work</h2>
-        <div>
-          <article class="project">
-            <div class="project-heading">
-              <h3>TOMORO</h3>
-              <span class="project-status">In development</span>
-            </div>
-            <p class="project-summary">Motion-controlled rehabilitation</p>
-            <p>A rehabilitation platform for clinics and hospitals. Physical controllers and sensors connect to Unity therapy games, turning movement into input.</p>
-            <p>The platform combines those games with Rust services and a dedicated NixOS appliance. An Android experience for rehabilitation at home is also being explored.</p>
-            <dl class="project-details">
-              <div><dt>Game engine</dt><dd>Unity</dd></div>
-              <div><dt>Input</dt><dd>Controllers & sensors</dd></div>
-              <div><dt>Supporting systems</dt><dd>Rust, NixOS</dd></div>
-            </dl>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">Ask me about this project <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-row" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">A bit about me</h2>
-        <div class="about-copy">
-          <p>My background is in Unity and C++ game development, with experience in augmented and virtual reality.</p>
-          <p>I care about how an interaction feels and what it costs to run. Frame budgets, memory layouts, and the connection between hardware and software are all part of that work.</p>
-          <p>I also work with Rust and Linux. That systems experience is useful when a Unity project needs to talk to something outside the engine.</p>
-          <h3 class="skills-heading">What I work with</h3>
-          <dl class="skills">
-            {skills.map(([label, value]) => (
-              <div><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section class="section-row contact" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Get in touch</h2>
-        <div>
-          <p>Want to talk about a Unity project, AR/VR work, or a role on your team? You can reach me on LinkedIn.</p>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <span>© {new Date().getFullYear()} Aman Kumar Matta</span>
-      <a href="#home">Back to top ↑</a>
-    </footer>
+<BaseLayout>
+  <div class="card bio-card" id="about">
+    <svg class="card-quotes" viewBox="0 0 98 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M9 2h29q8 0 8 8v39c0 13-9 23-20 23V45H9q-7 0-7-7V10q0-8 7-8Z" />
+      <path d="M59 2h29q8 0 8 8v39c0 13-9 23-20 23V45H59q-7 0-7-7V10q0-8 7-8Z" />
+    </svg>
+    <div class="intro">
+      <p>I’m a game programmer working with Unity, C#, and C++. My AR and VR experience includes ArchiVIZ, a multiplayer VR project. My Unity game projects include Dashlands, a 2D platformer with physics-based movement and jumping, and Traffic Escape, where players click cars to send them along waypoint routes.</p>
+      <p>I currently work on the Rust services and NixOS systems behind {tomoro.name}, a platform that uses motion-controlled Unity games for rehabilitation in clinics and hospitals. I’m looking for a Unity or game programming role where I can build gameplay systems and work on input and performance.</p>
+      <h1>{profile.name}</h1>
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .bio-card {
+    position: relative;
+    display: grid;
+    align-content: center;
+    width: min(100%, 50rem);
+    min-height: clamp(20rem, 52svh, 31.25rem);
+    padding: clamp(1.25rem, 4svh, 2.5rem) clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .card-quotes {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--quote-width);
+    height: auto;
+    color: #c9c2b7;
+    transform: translate(50%, -50%);
+  }
+
+  .intro {
+    max-width: 64ch;
+    font-size: clamp(1.0625rem, 2.3vw, 1.375rem);
+    line-height: 1.55;
+  }
+
+  .intro h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .intro p {
+    margin: 0 0 1.4em;
+  }
+</style>

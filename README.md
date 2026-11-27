@@ -1,12 +1,11 @@
 # Aman Kumar Matta — Portfolio
 
-A personal Unity game development and AR/VR portfolio built with Astro, featuring TOMORO, technical background, and contact links.
+A blank Astro canvas for rebuilding a personal Unity game development and AR/VR portfolio.
 
 ## Stack
 
 - Astro 7 with strict TypeScript
 - Tailwind CSS 4 through the official Vite integration
-- Responsive CSS layout and system fonts; no client-side JavaScript
 - Static output suitable for Cloudflare Pages, Vercel, or any static host
 
 ## Commands
@@ -18,5 +17,6 @@ pnpm build
 pnpm preview
 ```
 
-Portfolio content is defined in `src/data/portfolio.ts`; the page is composed in
-`src/pages/index.astro`.
+Start building in `src/pages/index.astro`. The bio, skills, TOMORO details,
+project links, and contact links are saved in `src/data/portfolio.ts`.
+Project screenshots are in `src/assets/projects/` and the profile photo is in `public/`.
